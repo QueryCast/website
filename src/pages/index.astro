@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro"
+
+const repo = "https://github.com/QueryCast/querycast"
+const docs = `${repo}/blob/main/docs/user`
+---
+
+<Base
+  title="QueryCast — An open-source alternative to Google’s Data Studio"
+  description="An open-source alternative to Data Studio (formerly Looker Studio). Build interactive reports and dashboards on your own server, and share a link anyone can explore."
+>
+  <section>
+    <h1>Open-source<br />report builder</h1>
+    <div>
+      <p>
+        An alternative to Google’s Data Studio. Build interactive reports and dashboards from <a
+          href={`${docs}/adding-data.md`}>your files, spreadsheets and databases</a
+        >.
+      </p>
+      <div class="actions">
+        <a class="primary" href={repo}>View on GitHub ↗</a>
+        <a class="secondary" href="#run">Run with Docker ↓</a>
+      </div>
+    </div>
+  </section>
+  <picture>
+    <source media="(max-width: 640px)" srcset="/images/view-top.png" />
+    <img
+      src="/images/editor.png"
+      width="2720"
+      height="1840"
+      alt="Shop sales report with revenue and order trends over the last 90 days"
+    />
+  </picture>
+  <section>
+    <h2>Share with anyone</h2>
+    <p>
+      Send a view link to a client or colleague. They can filter the report, drill into charts and download chart
+      results without an account. <a href={`${docs}/sharing.md`}>How sharing works</a>
+    </p>
+  </section>
+  <section id="run">
+    <h2>Run it yourself</h2>
+    <p>
+      <a href={`${repo}/releases/latest`}>Download a single binary</a> or run Docker locally. Open localhost:8080 to
+      start building. To create share links, <a href={`${docs}/self-hosting.md`}>enable sign-in</a> first.
+    </p>
+  </section>
+  <div class="terminal">
+    <code
+      >docker run --rm -p 127.0.0.1:8080:8080 -v querycast-data:/data -e QUERYCAST_AUTH=none ghcr.io/querycast/querycast</code
+    >
+    <button aria-live="polite">Copy</button>
+  </div>
+</Base>
+
+<script>
+  const button = document.querySelector(".terminal button") as HTMLButtonElement
+  const command = document.querySelector(".terminal code") as HTMLElement
+  let reset: ReturnType<typeof setTimeout>
+
+  button.addEventListener("click", async () => {
+    let copied = false
+    try {
+      await navigator.clipboard.writeText(command.textContent ?? "")
+      copied = true
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(command)
+      const selection = window.getSelection()
+      selection?.removeAllRanges()
+      selection?.addRange(range)
+      try {
+        copied = document.execCommand("copy")
+      } catch {}
+      if (copied) selection?.removeAllRanges()
+    }
+    button.textContent = copied ? "Copied" : "Copy manually"
+    clearTimeout(reset)
+    reset = setTimeout(() => (button.textContent = "Copy"), 2500)
+  })
+</script>

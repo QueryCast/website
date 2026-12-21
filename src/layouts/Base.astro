@@ -1,0 +1,52 @@
+---
+import "../styles/global.css"
+
+interface Props {
+  title: string
+  description?: string
+}
+
+const { title, description } = Astro.props
+const repo = "https://github.com/QueryCast/querycast"
+const image = new URL("/og-image.png", Astro.site)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" />
+    {
+      description && (
+        <>
+          <meta name="description" content={description} />
+          <link rel="canonical" href={Astro.site} />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={Astro.site} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:image" content={image} />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={title} />
+          <meta name="twitter:description" content={description} />
+          <meta name="twitter:image" content={image} />
+        </>
+      )
+    }
+  </head>
+  <body>
+    <header>
+      <a href="/"><img src="/wordmark.svg" width="154" alt="QueryCast" /></a>
+      <nav>
+        <a href={`${repo}/blob/main/docs/user/getting-started.md`}>Docs</a>
+        <a href="/#run">Self-host</a>
+        <a class="wide" href={repo}>GitHub ↗</a>
+        <a href="https://cloud.querycast.app">Sign in</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>QueryCast core · <a href={`${repo}/blob/main/LICENSING.md`}>Apache 2.0</a></footer>
+  </body>
+</html>

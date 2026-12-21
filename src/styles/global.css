@@ -1,0 +1,49 @@
+@font-face { font-family:"DM Sans"; src:url("/fonts/dm-sans.woff2") format("woff2"); font-weight:100 900; font-display:swap }
+* { box-sizing: border-box }
+body { margin:auto; width:min(90%,1160px); color:#151c2a; font:18px/1.55 "DM Sans",Arial,sans-serif }
+header,nav,.terminal { display:flex; align-items:center; justify-content:space-between; gap:24px }
+header,footer { padding:28px 0; font-size:15px; font-weight:550 }
+header { border-bottom:1px solid #dde0e6 }
+header img { display:block }
+a { color:#4430cb; text-underline-offset:4px }
+nav a { text-decoration:none; color:inherit; white-space:nowrap }
+nav a:hover { text-decoration:underline }
+:focus-visible { outline:3px solid #1761df; outline-offset:5px }
+section { display:grid; grid-template-columns:1fr 44%; align-items:center; padding:52px 0; gap:24px }
+h1,h2,p { margin:0 }
+h1,h2 { letter-spacing:-.035em; line-height:1.07; font-weight:560; text-wrap:balance }
+h1 { font-size:clamp(48px,6.4vw,84px) }
+h2 { font-size:clamp(34px,4vw,52px) }
+p { color:#424b5d }
+section:first-child p { font-size:clamp(18px,1.6vw,22px); max-width:440px }
+.primary,.secondary,button { display:inline-block; border-radius:9px; padding:13px 20px; background:#4f39f6; color:white; text-decoration:none; margin-top:22px; font:600 16px "DM Sans",Arial,sans-serif; cursor:pointer }
+.primary:hover { background:#3926ce }
+picture { display:block; overflow:hidden; border:1px solid #d6d9e1; border-radius:14px; box-shadow:0 10px 36px #15203812 }
+picture img { display:block; width:100%; height:auto }
+#run { border-top:1px solid #dde0e6; padding-bottom:28px }
+.terminal { background:#151c2a; color:white; padding:22px; border-radius:12px; font-size:14px }
+code { overflow-wrap:anywhere }
+button { background:transparent; border:1px solid #9299a5; margin:0; padding:9px 14px; font-size:14px }
+button:hover { background:#394254 }
+button:focus-visible { outline-color:white }
+footer { margin-top:30px }
+@media(max-width:740px) {
+ header,nav { gap:14px; font-size:13px }
+ header > a { width:34% }
+ nav .wide { display:none }
+ header img { width:100% }
+ section { grid-template-columns:1fr; padding:34px 0; gap:18px }
+ h1 { font-size:clamp(40px,12vw,66px) }
+ .terminal { flex-direction:column; align-items:start; gap:14px }
+}
+@media(max-width:640px) {
+ picture { aspect-ratio:1.12 }
+ picture img { width:190%; max-width:none; margin:-30% 0 0 -13.6% }
+}
+.actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px }
+.actions a { margin:0 }
+.secondary { background:white; color:inherit; box-shadow:inset 0 0 0 1px #abb2be }
+.secondary:hover { background:#f4f5f8 }
+@media(max-width:920px) {
+ .actions a { padding:13px 11px; font-size:15px }
+}
