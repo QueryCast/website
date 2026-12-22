@@ -1,8 +1,15 @@
 ---
+import { getImage } from "astro:assets"
+import editor from "../assets/editor.png"
+import viewTop from "../assets/view-top.png"
 import Base from "../layouts/Base.astro"
 
 const repo = "https://github.com/QueryCast/querycast"
 const docs = `${repo}/blob/main/docs/user`
+
+// Phones get a different screenshot, which global.css zooms to 190% of the frame.
+const desktop = await getImage({ src: editor, format: "webp", widths: [828, 1160, 1600, 2320] })
+const mobile = await getImage({ src: viewTop, format: "webp", widths: [640, 960, 1280, 1920] })
 ---
 
 <Base
@@ -24,9 +31,12 @@ const docs = `${repo}/blob/main/docs/user`
     </div>
   </section>
   <picture>
-    <source media="(max-width: 640px)" srcset="/images/view-top.png" />
+    <source media="(max-width: 640px)" type="image/webp" srcset={mobile.srcSet.attribute} sizes="171vw" />
     <img
-      src="/images/editor.png"
+      src={desktop.src}
+      srcset={desktop.srcSet.attribute}
+      sizes="(min-width: 1289px) 1160px, 90vw"
+      fetchpriority="high"
       width="2720"
       height="1840"
       alt="Shop sales report with revenue and order trends over the last 90 days"
