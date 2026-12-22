@@ -1,6 +1,11 @@
 ---
-import { getImage } from "astro:assets"
+import { getImage, Image } from "astro:assets"
+import calculate from "../assets/calculate.png"
+import compare from "../assets/compare.png"
+import drill from "../assets/drill.png"
 import editor from "../assets/editor.png"
+import filter from "../assets/filter.png"
+import share from "../assets/share.png"
 import viewTop from "../assets/view-top.png"
 import Base from "../layouts/Base.astro"
 
@@ -10,6 +15,51 @@ const docs = `${repo}/blob/main/docs/user`
 // Phones get a different screenshot, which global.css zooms to 190% of the frame.
 const desktop = await getImage({ src: editor, format: "webp", widths: [828, 1160, 1600, 2320] })
 const mobile = await getImage({ src: viewTop, format: "webp", widths: [640, 960, 1280, 1920] })
+
+// Icons: Phosphor (MIT).
+const sources = [
+  {
+    name: "Files",
+    detail: "CSV, Excel, JSON and Parquet",
+    icon: "M48,180c0,11,7.18,20,16,20a14.24,14.24,0,0,0,10.22-4.66A8,8,0,0,1,85.78,206.4,30.06,30.06,0,0,1,64,216c-17.65,0-32-16.15-32-36s14.35-36,32-36a30.06,30.06,0,0,1,21.78,9.6,8,8,0,0,1-11.56,11.06A14.24,14.24,0,0,0,64,160C55.18,160,48,169,48,180Zm79.6-8.69c-4-1.16-8.14-2.35-10.45-3.84-1.25-.81-1.23-1-1.12-1.9a4.57,4.57,0,0,1,2-3.67c4.6-3.12,15.34-1.73,19.82-.56A8,8,0,0,0,142,145.86c-2.12-.55-21-5.22-32.84,2.76a20.58,20.58,0,0,0-9,14.95c-2,15.88,13.65,20.41,23,23.11,12.06,3.49,13.12,4.92,12.78,7.59-.31,2.41-1.26,3.34-2.14,3.93-4.6,3.06-15.17,1.56-19.55.36A8,8,0,0,0,109.94,214a61.34,61.34,0,0,0,15.19,2c5.82,0,12.3-1,17.49-4.46a20.82,20.82,0,0,0,9.19-15.23C154,179,137.49,174.17,127.6,171.31Zm83.09-26.84a8,8,0,0,0-10.23,4.84L188,184.21l-12.47-34.9a8,8,0,0,0-15.07,5.38l20,56a8,8,0,0,0,15.07,0l20-56A8,8,0,0,0,210.69,144.47ZM216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88Zm-27.31-8L160,51.31V80Z",
+  },
+  {
+    name: "Google Sheets",
+    detail: "Public links or private sheets",
+    icon: "M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z",
+  },
+  {
+    name: "BigQuery",
+    detail: "Live tables and views",
+    icon: "M160,40A88.09,88.09,0,0,0,81.29,88.67,64,64,0,1,0,72,216h88a88,88,0,0,0,0-176Zm0,160H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.11A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,72,72Z",
+  },
+  {
+    name: "PostgreSQL",
+    detail: "Live tables, version 16 or later",
+    icon: "M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z",
+  },
+]
+
+const features = [
+  {
+    title: "See what changed",
+    text: "Put any period next to the one before it, or the same dates a year earlier.",
+    image: compare,
+    alt: "Four scorecards showing revenue, orders, units and average order value with percentage changes",
+  },
+  {
+    title: "Drill into the detail",
+    text: "Go from region to country, or from year to day, without leaving the chart.",
+    image: drill,
+    alt: "Revenue by region chart drilled down to the countries in Europe",
+  },
+  {
+    title: "Add your own formulas",
+    text: "Create calculated fields for margins, ratios and groups your data doesn’t have.",
+    image: calculate,
+    alt: "Calculated field called Revenue per unit, dividing total revenue by total units",
+  },
+]
 ---
 
 <Base
@@ -42,12 +92,79 @@ const mobile = await getImage({ src: viewTop, format: "webp", widths: [640, 960,
       alt="Shop sales report with revenue and order trends over the last 90 days"
     />
   </picture>
-  <section>
-    <h2>Share with anyone</h2>
-    <p>
-      Send a view link to a client or colleague. They can filter the report, drill into charts and download chart
-      results without an account. <a href={`${docs}/sharing.md`}>How sharing works</a>
-    </p>
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Connect the data you already have</h2>
+    <ul>
+      {
+        sources.map(({ name, detail, icon }) => (
+          <li>
+            <svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true">
+              <path d={icon} />
+            </svg>
+            <h3>{name}</h3>
+            <p>{detail}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <section class="features" id="features">
+    <h2>Reports people can explore</h2>
+    <article class="wide-feature">
+      <div>
+        <h3>Click a chart, filter the rest</h3>
+        <p>
+          Select Kitchen and every total, trend and table updates to match. Each viewer’s filters are their own, so
+          nobody changes the report for anyone else.
+        </p>
+        <a href={`${docs}/building-reports.md`}>See what you can build</a>
+      </div>
+      <Image
+        src={filter}
+        widths={[640, 960, 1440, 2272]}
+        sizes="(min-width: 1289px) 740px, (min-width: 921px) 58vw, 84vw"
+        alt="Shop sales report filtered to the Kitchen category, with totals and weekly revenue updated"
+      />
+    </article>
+    <div class="feature-grid">
+      {
+        features.map(({ title, text, image, alt }) => (
+          <article>
+            <div class="shot">
+              <Image
+                src={image}
+                widths={[360, 540, 720, 1040]}
+                sizes="(min-width: 1289px) 330px, (min-width: 741px) 25vw, 84vw"
+                alt={alt}
+              />
+            </div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+  <section class="share">
+    <div>
+      <h2>Share with anyone</h2>
+      <p>
+        Send a view link to a client or colleague. They can filter the report, drill into charts and download chart
+        results without an account.
+      </p>
+      <ul>
+        <li>Give each audience its own link</li>
+        <li>Set an expiry date, or revoke a link at any time</li>
+        <li>Your original file or sheet stays on the server</li>
+      </ul>
+      <a href={`${docs}/sharing.md`}>How sharing works</a>
+    </div>
+    <Image
+      src={share}
+      widths={[480, 720, 960, 1344]}
+      sizes="(min-width: 1289px) 560px, (min-width: 741px) 44vw, 90vw"
+      alt="Share dialog with two view links, one for a board pack and one for a client review"
+    />
   </section>
   <section id="run">
     <h2>Run it yourself</h2>
@@ -62,6 +179,49 @@ const mobile = await getImage({ src: viewTop, format: "webp", widths: [640, 960,
     >
     <button aria-live="polite">Copy</button>
   </div>
+  <section class="faq" id="faq">
+    <h2>Common questions</h2>
+    <div>
+      <details>
+        <summary>Is it free for commercial use?</summary>
+        <p>
+          Yes. QueryCast core is licensed under Apache 2.0, so you can use it at work, change it and host it for
+          clients. If you sell hosting, use your own branding. <a href={`${repo}/blob/main/LICENSING.md`}
+            >Read about licensing</a
+          >
+        </p>
+      </details>
+      <details>
+        <summary>Where does my data live?</summary>
+        <p>
+          When you host QueryCast, files and Google Sheets are copied to your server. BigQuery and PostgreSQL tables
+          stay where they are: your server queries them and caches the results.
+        </p>
+      </details>
+      <details>
+        <summary>Do viewers need an account?</summary>
+        <p>
+          No. Anyone with a view link can open the report. They can see and download everything it shows, including
+          every row in its tables. People you invite to edit need to sign in.
+        </p>
+      </details>
+      <details>
+        <summary>Can I import my Data Studio reports?</summary>
+        <p>
+          No, you’ll need to rebuild the report. You can connect the same Google Sheets and BigQuery tables, and add
+          the same kinds of charts, controls and calculated fields.
+        </p>
+      </details>
+      <details>
+        <summary>What do I need to run it?</summary>
+        <p>
+          A Linux or Windows machine, or a Mac with Apple silicon. QueryCast is a single file that keeps its reports
+          and data in one folder, so you don’t need a separate database. There’s also a Docker image for 64-bit Intel
+          and AMD Linux servers. <a href={`${docs}/self-hosting.md`}>Read the self-hosting guide</a>
+        </p>
+      </details>
+    </div>
+  </section>
 </Base>
 
 <script>

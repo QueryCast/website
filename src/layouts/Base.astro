@@ -8,6 +8,38 @@ interface Props {
 
 const { title, description } = Astro.props
 const repo = "https://github.com/QueryCast/querycast"
+const docs = `${repo}/blob/main/docs/user`
+const footer = [
+  {
+    title: "Product",
+    links: [
+      ["Features", "/#features"],
+      ["Self-host", "/#run"],
+      ["Questions", "/#faq"],
+      ["Releases", `${repo}/releases`],
+    ],
+  },
+  {
+    title: "Docs",
+    links: [
+      ["Getting started", `${docs}/getting-started.md`],
+      ["Adding data", `${docs}/adding-data.md`],
+      ["Building reports", `${docs}/building-reports.md`],
+      ["Sharing", `${docs}/sharing.md`],
+      ["Self-hosting", `${docs}/self-hosting.md`],
+    ],
+  },
+  {
+    title: "Project",
+    links: [
+      ["GitHub", repo],
+      ["Support", `${repo}/blob/main/SUPPORT.md`],
+      ["Security", `${repo}/blob/main/SECURITY.md`],
+      ["Contributing", `${repo}/blob/main/CONTRIBUTING.md`],
+      ["Licensing", `${repo}/blob/main/LICENSING.md`],
+    ],
+  },
+]
 const image = new URL("/og-image.png", Astro.site)
 ---
 
@@ -47,6 +79,25 @@ const image = new URL("/og-image.png", Astro.site)
       </nav>
     </header>
     <main><slot /></main>
-    <footer>QueryCast core · <a href={`${repo}/blob/main/LICENSING.md`}>Apache 2.0</a></footer>
+    <footer>
+      <div>
+        <a href="/"><img src="/wordmark.svg" width="154" alt="QueryCast" /></a>
+        <p>Open-source reports and dashboards. QueryCast core is licensed under Apache 2.0.</p>
+      </div>
+      {
+        footer.map(({ title, links }) => (
+          <nav aria-label={title}>
+            <h2>{title}</h2>
+            <ul>
+              {links.map(([label, href]) => (
+                <li>
+                  <a href={href}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </footer>
   </body>
 </html>
