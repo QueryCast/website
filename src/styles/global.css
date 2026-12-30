@@ -78,6 +78,17 @@ summary::after { content:"+"; color:#4430cb; font-size:26px; line-height:1; font
 details[open] summary::after { content:"\2212" }
 summary:hover { color:#4430cb }
 details p { padding:0 40px 22px 0 }
+.pricing { grid-template-columns:1fr; gap:36px; padding:80px 0; border-top:1px solid #dde0e6 }
+.pricing > div p { margin-top:14px; max-width:560px }
+.plans { display:grid; grid-template-columns:1fr 1fr; gap:24px }
+.plans > li { display:flex; flex-direction:column; border:1px solid #d6d9e1; border-radius:14px; padding:28px }
+.plans h3 { font-size:24px }
+.plans .price { margin:10px 0 8px }
+.price strong { color:#151c2a; font-size:48px; line-height:1.1; letter-spacing:-.035em; font-weight:560 }
+.plans ul { margin:22px 0 28px }
+.plans ul li { padding:11px 0; border-top:1px solid #dde0e6; color:#424b5d }
+.plans a { margin:auto 0 0; text-align:center }
+.pricing .note { font-size:16px; max-width:680px }
 footer { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:32px; border-top:1px solid #dde0e6; padding:48px 0 56px; margin-top:30px; font-size:15px }
 footer img { display:block }
 footer p { max-width:270px; margin-top:14px }
@@ -98,6 +109,9 @@ footer li a:hover { color:#4430cb; text-decoration:underline }
  .features { padding:0 0 32px }
  .features article { padding:18px }
  .sources ul { gap:20px }
+ .plans { grid-template-columns:1fr }
+ .plans > li { padding:22px }
+ .pricing { padding:56px 0 }
  .share,.faq { grid-template-columns:1fr; padding:40px 0 56px }
  .faq { padding-top:64px }
  details p { padding-right:0 }

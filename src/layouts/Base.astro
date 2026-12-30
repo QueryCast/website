@@ -14,6 +14,7 @@ const footer = [
     title: "Product",
     links: [
       ["Features", "/#features"],
+      ["Pricing", "/#pricing"],
       ["Self-host", "/#run"],
       ["Questions", "/#faq"],
       ["Releases", `${repo}/releases`],
@@ -76,7 +77,8 @@ const image = new URL("/og-image.png", Astro.site)
       <a href="/"><img src="/wordmark.svg" width="154" alt="QueryCast" /></a>
       <nav>
         <a href={`${repo}/blob/main/docs/user/getting-started.md`}>Docs</a>
-        <a href="/#run">Self-host</a>
+        <a href="/#pricing">Pricing</a>
+        <a class="wide" href="/#run">Self-host</a>
         <a class="wide" href={repo}>GitHub ↗</a>
         <a href="https://cloud.querycast.app">Sign in</a>
       </nav>

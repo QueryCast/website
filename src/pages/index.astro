@@ -11,6 +11,7 @@ import Base from "../layouts/Base.astro"
 
 const repo = "https://github.com/QueryCast/querycast"
 const docs = `${repo}/blob/main/docs/user`
+const app = "https://cloud.querycast.app"
 
 // Phones get a different screenshot, which global.css zooms to 190% of the frame.
 const desktop = await getImage({ src: editor, format: "webp", widths: [828, 1160, 1600, 2320] })
@@ -60,11 +61,30 @@ const features = [
     alt: "Calculated field called Revenue per unit, dividing total revenue by total units",
   },
 ]
+
+const plans = [
+  {
+    name: "Free",
+    price: "$0",
+    text: "For trying it out, or a few small reports.",
+    limits: ["3 reports", "500 MB of storage", "Files up to 100 MB", "“Made with QueryCast” badge on view links"],
+    action: "Start for free",
+    style: "secondary",
+  },
+  {
+    name: "Pro",
+    price: "$15",
+    text: "For regular reporting and client work.",
+    limits: ["Unlimited reports", "10 GB of storage", "Files up to 500 MB", "No badge on view links"],
+    action: "Start free, then upgrade",
+    style: "primary",
+  },
+]
 ---
 
 <Base
   title="QueryCast — An open-source alternative to Google’s Data Studio"
-  description="An open-source alternative to Data Studio (formerly Looker Studio). Build interactive reports and dashboards on your own server, and share a link anyone can explore."
+  description="An open-source alternative to Data Studio (formerly Looker Studio). Build interactive reports and dashboards, and share a link anyone can explore. Start for free, or host it yourself."
 >
   <section>
     <h1>Open-source<br />report builder</h1>
@@ -75,8 +95,8 @@ const features = [
         >.
       </p>
       <div class="actions">
-        <a class="primary" href={repo}>View on GitHub ↗</a>
-        <a class="secondary" href="#run">Run with Docker ↓</a>
+        <a class="primary" href={app}>Start for free</a>
+        <a class="secondary" href={repo}>View on GitHub ↗</a>
       </div>
     </div>
   </section>
@@ -166,6 +186,37 @@ const features = [
       alt="Share dialog with two view links, one for a board pack and one for a client review"
     />
   </section>
+  <section class="pricing" id="pricing">
+    <div>
+      <h2>Pricing</h2>
+      <p>We host QueryCast for you, so there’s nothing to install. Sign in with a Google account to start.</p>
+    </div>
+    <ul class="plans">
+      {
+        plans.map(({ name, price, text, limits, action, style }) => (
+          <li>
+            <h3>{name}</h3>
+            <p class="price">
+              <strong>{price}</strong> USD a month
+            </p>
+            <p>{text}</p>
+            <ul>
+              {limits.map((limit) => (
+                <li>{limit}</li>
+              ))}
+            </ul>
+            <a class={style} href={app}>
+              {action}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="note">
+      Pro renews monthly until you cancel, which you can do online at any time. Any tax is shown at checkout. Hosting it
+      yourself is free, with <a href="#run">no plan limits</a>.
+    </p>
+  </section>
   <section id="run">
     <h2>Run it yourself</h2>
     <p>
@@ -194,8 +245,10 @@ const features = [
       <details>
         <summary>Where does my data live?</summary>
         <p>
-          When you host QueryCast, files and Google Sheets are copied to your server. BigQuery and PostgreSQL tables
-          stay where they are: your server queries them and caches the results.
+          Files and Google Sheets are copied to the server: yours if you host QueryCast, or ours if we host it for you.
+          BigQuery and PostgreSQL tables stay where they are: the server queries them and caches the results. <a
+            href="/privacy">Read how we handle hosted data</a
+          >
         </p>
       </details>
       <details>
@@ -213,7 +266,7 @@ const features = [
         </p>
       </details>
       <details>
-        <summary>What do I need to run it?</summary>
+        <summary>What do I need to run it myself?</summary>
         <p>
           A Linux or Windows machine, or a Mac with Apple silicon. QueryCast is a single file that keeps its reports
           and data in one folder, so you don’t need a separate database. There’s also a Docker image for 64-bit Intel
