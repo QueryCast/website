@@ -1,0 +1,280 @@
+---
+import Base from "../layouts/Base.astro"
+
+const googlePolicy = "https://developers.google.com/terms/api-services-user-data-policy"
+---
+
+<Base
+  title="Privacy policy — QueryCast"
+  description="What QueryCast’s hosted service collects, why, where it is kept, and how to delete it."
+>
+  <article class="legal">
+    <h1>Privacy policy</h1>
+    <p>Effective 30 December 2026</p>
+
+    <p>
+      This policy covers QueryCast’s hosted service
+      at <a href="https://cloud.querycast.app">cloud.querycast.app</a> and this website. “We” means Joel Giovinazzo
+      (ABN 26 134 194 558), a sole trader, based in Australia.
+    </p>
+    <p>
+      <strong>If you host QueryCast yourself, or use a server someone else runs,</strong> this policy doesn’t cover
+      that server. The open-source software sends us no usage data and we don’t receive your reports. Whoever runs the
+      server decides how your information is handled.
+    </p>
+
+    <h2>What we collect and why</h2>
+    <ul>
+      <li>
+        <strong>Your account.</strong> When you sign in with Google we receive your name, email address, Google account
+        ID and a link to your profile picture. We use them to create your account, sign you in and contact you about it.
+      </li>
+      <li>
+        <strong>Sign-in records.</strong> Each session stores your IP address and browser type. We use them to keep you
+        signed in, limit repeated sign-in attempts and investigate misuse.
+      </li>
+      <li>
+        <strong>Your reports and data.</strong> This is what you upload, connect or build: files, images, report
+        designs, saved versions and share links. We use it to show and share your reports.
+      </li>
+      <li>
+        <strong>Connection details.</strong> If you connect an outside data source, we store the access you give us,
+        such as a token or database login, so the server can read your data.
+      </li>
+      <li>
+        <strong>Billing.</strong> If you start an upgrade to Pro, we send Stripe your email address and an account ID.
+        Stripe collects your payment details. We never receive your full card number, but we can see your billing
+        details, payments and subscription status.
+      </li>
+      <li>
+        <strong>Server logs.</strong> Our hosting providers log requests, including IP address, browser type, page and
+        time. App logs record errors and events such as a data refresh, using account, report and file IDs. We use logs
+        to keep the service working and secure.
+      </li>
+      <li><strong>Messages.</strong> If you contact us, we keep the conversation so we can help you.</li>
+    </ul>
+    <p>
+      You need a Google account to sign in, and we always collect the account, sign-in and log details above. The rest
+      depends on which features you use. We don’t sell personal information, show ads, use your data to train AI
+      models, or make automated decisions that significantly affect you.
+    </p>
+
+    <h2>How data sources work</h2>
+    <p>Depending on the source, we either:</p>
+    <ul>
+      <li><strong>copy the data</strong> to our storage, as we do with files you upload; or</li>
+      <li>
+        <strong>query it where it is</strong>, as we do with databases. We may keep the results for a limited time so
+        reports load faster.
+      </li>
+    </ul>
+    <p>We access only what’s needed for the sources you choose to connect.</p>
+
+    <h2 id="google">Google user data</h2>
+    <p>
+      Signing in shares only your basic profile, described above. Connecting data is a separate step, and we ask for
+      each permission only when you use the feature that needs it.
+    </p>
+    <ul>
+      <li>
+        <strong>Google Sheets</strong> (<code>drive.file</code>). We can access only the files you pick, not the rest
+        of your Drive. We read the sheet’s name, tabs and cells, and save a copy of the range you choose. Google’s
+        permission also allows changes to those files, but QueryCast only reads them.
+      </li>
+      <li>
+        <strong>BigQuery</strong> (<code>bigquery.readonly</code>). This gives read-only access to BigQuery data your
+        Google account can see. For the tables and views you enter, we read their details and run queries for your
+        reports. We can also show you sample rows from tables.
+      </li>
+    </ul>
+    <p>
+      We use this data only to build, refresh and display your reports. Refreshes and queries can run while you’re
+      away, for example when someone opens your report. We also store your Google account ID, email address and an
+      encrypted token that lets the server reconnect.
+    </p>
+    <p>
+      Google data in a report is visible to the people you share that report with. People who can edit it may also see
+      your email address, as explained below. Railway, Neon and Cloudflare R2 store and process this data to run the
+      service. If you start an upgrade to Pro, we send Stripe the email address you sign in with. Otherwise, we share
+      Google data only where needed for security, to comply with the law, or with your explicit consent if the service
+      is sold.
+    </p>
+    <p>
+      We don’t read your Google data ourselves unless you ask us to look at specific data, it is needed to investigate
+      a security problem or abuse, or the law requires it. We don’t use it for advertising, credit decisions, or to
+      develop, improve or train AI or machine learning models.
+    </p>
+    <p>
+      QueryCast’s use of information received from Google APIs will adhere to the <a href={googlePolicy}
+        >Google API Services User Data Policy</a
+      >, including the Limited Use requirements.
+    </p>
+    <p>
+      <strong>To disconnect,</strong> open the account menu in QueryCast, choose <strong>Google connection</strong>,
+      then <strong>Disconnect Google</strong>. We delete the stored token, ask Google to revoke it, stop refreshing
+      your Google Sheets, and remove your BigQuery connections and their cached results. Your reports still keep the
+      names and settings of those sources. Sheet data already copied stays in your reports and their saved versions,
+      and is deleted as described in <a href="#keep">How long we keep it</a>. You can also remove QueryCast in
+      your <a href="https://myaccount.google.com/permissions">Google Account permissions</a
+      >, but that alone doesn’t delete data already stored in QueryCast.
+    </p>
+
+    <h2>Who can see your data</h2>
+    <ul>
+      <li>
+        <strong>People with a view link</strong> don’t need an account. They can see and download everything the report
+        shows, including on hidden pages. They can also find details of how it’s built, such as field names (even
+        unused ones), formulas, filters, and the names of the files and database tables behind it.
+      </li>
+      <li>
+        <strong>People who join through an edit link</strong> can see all of the report’s data and save their own copy.
+        You see their email address, and they can see yours and that of anyone who connected a data source to the
+        report. A report’s history shows who made each change.
+      </li>
+      <li>
+        <strong>Other websites.</strong> A report can include images hosted elsewhere. Opening it makes your browser
+        request them, so those sites can see your IP address.
+      </li>
+      <li>
+        <strong>Authorities or a new owner.</strong> We may disclose information if the law requires it, or to protect
+        people or the service. If the service is sold, your information may go to the new owner under this policy.
+        We’ll transfer Google data only with your explicit consent.
+      </li>
+    </ul>
+
+    <h2>Providers and where data goes</h2>
+    <p>We use these companies to run the service. Your information will be processed outside Australia.</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr><th>Provider</th><th>What it does</th><th>Location</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Railway</td><td>Runs the app and keeps its logs</td><td>Singapore</td></tr>
+          <tr><td>Neon</td><td>Stores accounts, reports and cached results</td><td>Singapore</td></tr>
+          <tr>
+            <td>Cloudflare R2</td>
+            <td>Stores files, copied data and images</td>
+            <td>Asia-Pacific (preferred)</td>
+          </tr>
+          <tr><td>Cloudflare</td><td>Forwards support emails</td><td>United States and other countries</td></tr>
+          <tr><td>Google</td><td>Sign-in, Google data sources and our support inbox</td><td>United States and other countries</td></tr>
+          <tr><td>Stripe</td><td>Payments and subscriptions</td><td>United States and other countries</td></tr>
+          <tr><td>Vercel</td><td>Hosts this website</td><td>United States and other countries</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Our app and database run in Singapore. Our file storage is set to Asia-Pacific, but Cloudflare doesn’t guarantee
+      that files stay there. These companies may also handle information, such as support or account records, in the
+      United States and other countries. Google and Stripe also use some information under their own privacy
+      policies: <a href="https://policies.google.com/privacy">Google</a> and <a
+        href="https://stripe.com/privacy">Stripe</a
+      >.
+    </p>
+
+    <h2>Cookies and browser storage</h2>
+    <p>
+      The app sets a cookie to keep you signed in, which lasts up to 7 days, and short-lived cookies while you sign in.
+      Your browser also stores unsaved report changes and your panel layout. The app needs these to work and we don’t
+      use them for tracking.
+    </p>
+    <p>
+      Signed-in pages load Google’s scripts for connecting Google data, and Google may set its own cookies. This
+      website has no analytics and sets no cookies.
+    </p>
+
+    <h2 id="keep">How long we keep it</h2>
+    <ul>
+      <li>
+        <strong>Reports and account details</strong> stay until you delete them or your account. Older saved versions
+        of a report are thinned out over time.
+      </li>
+      <li>
+        <strong>Stored files</strong> are not deleted the moment you delete a report. A cleanup that runs about once a
+        day removes files that no report or saved version uses, once they are more than 7 days old.
+      </li>
+      <li><strong>Cached query results</strong> stop being used when they expire and are then cleaned up.</li>
+      <li>
+        <strong>Session records</strong> are deleted when you sign out. If you let a session expire instead, its record
+        may stay until you delete your account. To limit repeated sign-in attempts, we also store IP addresses
+        separately, and these may stay after your account is deleted.
+      </li>
+      <li>
+        <strong>Billing records</strong> are kept for as long as tax and accounting law requires, including after you
+        delete your account.
+      </li>
+      <li>
+        <strong>Support messages</strong> are kept while we need them to help you, follow up or resolve a dispute.
+      </li>
+      <li>
+        <strong>Logs</strong> are kept for our hosting providers’ standard log periods.
+      </li>
+      <li>
+        <strong>Backups</strong> are kept for a limited time. They can still contain deleted data until the backup
+        itself is deleted.
+      </li>
+    </ul>
+
+    <h2 id="delete">Deleting your account</h2>
+    <p>
+      Open the account menu on your Reports page and choose <strong>Delete account</strong>. If your Pro plan is set to
+      renew, cancel it first. If we can’t confirm your billing status, the app will ask you to try again or contact us.
+      Deleting removes your account, reports, share links and stored connections straight away, and asks Google to
+      revoke our access. Files, backups and billing records then follow the periods above. We keep a record of the
+      deleted account’s ID so that a late payment can be cancelled.
+    </p>
+    <p>Copies that other people saved or downloaded from your reports are theirs, and we can’t remove them for you.</p>
+
+    <h2>Security</h2>
+    <p>
+      Connections to the app use HTTPS. Stored access tokens and database logins for your data sources are encrypted
+      with AES-256-GCM. Share links work like passwords, so send them only to people who should see the report, and set
+      an expiry date when you create them or revoke them when you’re done.
+    </p>
+    <p>
+      No service is completely secure. If there’s a data breach, we’ll tell the people affected and regulators when the
+      law requires it.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      You can ask for a copy of your personal information, or ask us to correct or delete it. Contact us using the
+      details below. We may need to check who you are first.
+    </p>
+    <p>
+      Depending on where you live, your local privacy law may give you more rights, such as objecting to or restricting
+      some uses of your information. Contact us if you want to use them. You can disconnect Google or delete your
+      account at any time.
+    </p>
+    <p>
+      If someone else’s report contains information about you, contact them first. They decide what goes in it, and we
+      handle it on their behalf.
+    </p>
+    <p>
+      If you have a complaint, email us and tell us what happened. We’ll look into it and tell you the outcome. If
+      you’re not satisfied, you can ask the <a
+        href="https://www.oaic.gov.au/privacy/privacy-complaints">Office of the Australian Information Commissioner</a
+      > or your local privacy regulator whether they can help.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      The hosted service isn’t for anyone under 18. If you think a child has given us information, contact us and we’ll
+      delete it.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      We’ll post changes here and update the date above. If a change significantly affects how we use your information,
+      we’ll email account holders before it takes effect. We’ll ask for your consent before using Google data in a new
+      way.
+    </p>
+
+    <h2 id="contact">Contact</h2>
+    <p>
+      Joel Giovinazzo (ABN 26 134 194 558)<br />
+      <a href="mailto:support@querycast.app">support@querycast.app</a>
+    </p>
+  </article>
+</Base>

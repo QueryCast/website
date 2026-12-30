@@ -103,3 +103,16 @@ footer li a:hover { color:#4430cb; text-decoration:underline }
  details p { padding-right:0 }
  footer { grid-template-columns:1fr 1fr }
 }
+.legal { max-width:720px; padding:52px 0 }
+.legal h1 { font-size:clamp(40px,5.4vw,64px); margin-bottom:20px }
+.legal h2 { font-size:28px; line-height:1.2; margin:48px 0 14px; scroll-margin-top:24px }
+.legal p { margin-top:14px; text-wrap:pretty }
+.legal h1 + p { margin-top:0 }
+.legal ul { list-style:disc; margin-top:14px; padding-left:22px; color:#424b5d }
+.legal li { margin-top:8px }
+.legal strong { color:#151c2a; font-weight:600 }
+.legal code { font-size:.88em }
+.table { overflow-x:auto; margin-top:18px }
+table { width:100%; border-collapse:collapse; font-size:16px; line-height:1.4; color:#424b5d }
+th,td { text-align:left; vertical-align:top; padding:11px 16px 11px 0; border-bottom:1px solid #dde0e6 }
+th { color:#151c2a; font-weight:600 }

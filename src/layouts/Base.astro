@@ -17,6 +17,8 @@ const footer = [
       ["Self-host", "/#run"],
       ["Questions", "/#faq"],
       ["Releases", `${repo}/releases`],
+      ["Privacy", "/privacy"],
+      ["Terms", "/terms"],
     ],
   },
   {
@@ -40,6 +42,7 @@ const footer = [
     ],
   },
 ]
+const url = new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), Astro.site)
 const image = new URL("/og-image.png", Astro.site)
 ---
 
@@ -54,9 +57,9 @@ const image = new URL("/og-image.png", Astro.site)
       description && (
         <>
           <meta name="description" content={description} />
-          <link rel="canonical" href={Astro.site} />
+          <link rel="canonical" href={url} />
           <meta property="og:type" content="website" />
-          <meta property="og:url" content={Astro.site} />
+          <meta property="og:url" content={url} />
           <meta property="og:title" content={title} />
           <meta property="og:description" content={description} />
           <meta property="og:image" content={image} />
