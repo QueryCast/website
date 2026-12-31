@@ -10,7 +10,7 @@ const googlePolicy = "https://developers.google.com/terms/api-services-user-data
 >
   <article class="legal">
     <h1>Privacy policy</h1>
-    <p>Effective 30 December 2026</p>
+    <p>Effective 31 December 2026</p>
 
     <p>
       This policy covers QueryCast’s hosted service
@@ -21,6 +21,11 @@ const googlePolicy = "https://developers.google.com/terms/api-services-user-data
       <strong>If you host QueryCast yourself, or use a server someone else runs,</strong> this policy doesn’t cover
       that server. The open-source software sends us no usage data and we don’t receive your reports. Whoever runs the
       server decides how your information is handled.
+    </p>
+
+    <p>
+      <strong>We don’t sell your data.</strong> That covers your account details, your reports, the data in them and how
+      you use QueryCast.
     </p>
 
     <h2>What we collect and why</h2>
@@ -51,12 +56,26 @@ const googlePolicy = "https://developers.google.com/terms/api-services-user-data
         time. App logs record errors and events such as a data refresh, using account, report and file IDs. We use logs
         to keep the service working and secure.
       </li>
+      <li>
+        <strong>Usage statistics.</strong> Once a day we record basic activity for each account: when it signed up, its
+        plan, whether you signed in or edited a report in the last 24 hours, and how many reports, share links and data
+        sources of each type it has. We send this to PostHog, our analytics provider, under a code instead of your
+        account ID, without your name, email address, IP address, report names or data. We can match the code to your
+        account, but we don’t give PostHog the key needed to do that. We use the statistics to understand how QueryCast
+        is used and to improve it.
+      </li>
+      <li>
+        <strong>Website visits.</strong> We use PostHog to count page views on this website. It receives the page
+        address, the site or campaign link you came from, and your browser, operating system, device type, language,
+        time zone and screen size. To count repeat visits within a day without cookies, it briefly uses your IP address
+        and browser details, then discards the IP address. We don’t link visits to QueryCast accounts.
+      </li>
       <li><strong>Messages.</strong> If you contact us, we keep the conversation so we can help you.</li>
     </ul>
     <p>
-      You need a Google account to sign in, and we always collect the account, sign-in and log details above. The rest
-      depends on which features you use. We don’t sell personal information, show ads, use your data to train AI
-      models, or make automated decisions that significantly affect you.
+      You need a Google account to sign in, and we always collect the account, sign-in, log and usage details above.
+      The rest depends on which features you use. We don’t show ads, use your data to train AI models, or make
+      automated decisions that significantly affect you.
     </p>
 
     <h2>How data sources work</h2>
@@ -160,6 +179,7 @@ const googlePolicy = "https://developers.google.com/terms/api-services-user-data
           <tr><td>Cloudflare</td><td>Forwards support emails</td><td>United States and other countries</td></tr>
           <tr><td>Google</td><td>Sign-in, Google data sources and our support inbox</td><td>United States and other countries</td></tr>
           <tr><td>Stripe</td><td>Payments and subscriptions</td><td>United States and other countries</td></tr>
+          <tr><td>PostHog</td><td>Usage statistics and website visits</td><td>Germany</td></tr>
           <tr><td>Vercel</td><td>Hosts this website</td><td>United States and other countries</td></tr>
         </tbody>
       </table>
@@ -181,7 +201,7 @@ const googlePolicy = "https://developers.google.com/terms/api-services-user-data
     </p>
     <p>
       Signed-in pages load Google’s scripts for connecting Google data, and Google may set its own cookies. This
-      website has no analytics and sets no cookies.
+      website uses PostHog to count visits, without cookies or browser storage.
     </p>
 
     <h2 id="keep">How long we keep it</h2>
@@ -211,6 +231,11 @@ const googlePolicy = "https://developers.google.com/terms/api-services-user-data
         <strong>Logs</strong> are kept for our hosting providers’ standard log periods.
       </li>
       <li>
+        <strong>Usage statistics and website visits</strong> are kept for about a year. PostHog also keeps your account’s
+        code, plan and sign-up date for as long as you have an account. When you delete your account, we ask PostHog to
+        delete all of its usage statistics, normally within a day. Removing them fully can take a week or more.
+      </li>
+      <li>
         <strong>Backups</strong> are kept for a limited time. They can still contain deleted data until the backup
         itself is deleted.
       </li>
@@ -218,11 +243,11 @@ const googlePolicy = "https://developers.google.com/terms/api-services-user-data
 
     <h2 id="delete">Deleting your account</h2>
     <p>
-      Open the account menu on your Reports page and choose <strong>Delete account</strong>. If your Pro plan is set to
-      renew, cancel it first. If we can’t confirm your billing status, the app will ask you to try again or contact us.
-      Deleting removes your account, reports, share links and stored connections straight away, and asks Google to
-      revoke our access. Files, backups and billing records then follow the periods above. We keep a record of the
-      deleted account’s ID so that a late payment can be cancelled.
+      Open the account menu on your Reports page and choose <strong>Delete account</strong>. If your Pro plan is set
+      to renew, cancel it first. If we can’t confirm your billing status, the app will ask you to try again or contact
+      us. Deleting removes your account, reports, share links and stored connections straight away, and asks Google to
+      revoke our access. Files, backups, usage statistics and billing records then follow the periods above. We keep a
+      record of the deleted account’s ID so that a late payment can be cancelled.
     </p>
     <p>Copies that other people saved or downloaded from your reports are theirs, and we can’t remove them for you.</p>
 
